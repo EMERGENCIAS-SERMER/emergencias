@@ -53,8 +53,9 @@ iframe{border:0;width:100%;flex:1;display:block;background:#F2F4F7}
       messaging.onMessage(function (p) {
         var d = p.data || {}, u = d.tipo === 'emergencia' || d.tipo === 'alerta';
         reg.showNotification(d.title || 'Emergencias', { body: d.body || '', icon: 'icon-192.png', requireInteraction: u, vibrate: u ? [600, 200, 600, 200, 900] : [250, 100, 250] });
-        say({ type: 'aviso' });
+        say({ type: 'aviso', tipo: d.tipo || 'informativo', title: d.title || '' });
       });
+      navigator.serviceWorker.addEventListener('message', function (ev) { var m = ev.data || {}; if (m.emgPush) say({ type: 'aviso', tipo: m.tipo || 'informativo', title: m.title || '' }); });
       state();
     } catch (e) { banner('No se pudieron preparar los avisos en este móvil.'); }
   }
